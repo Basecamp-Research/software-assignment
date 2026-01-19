@@ -2,18 +2,19 @@
 
 ## Instructions
 
-1. Create a private GitHub repository based on [this template](https://github.com/<your-org>/kmer-counter-assignment), either on github.com or using the [GitHub CLI](https://cli.github.com/):
+1. Create a **private GitHub repository** based on [this template](https://github.com/Basecamp-Research/software-assignment), either on github.com or using the [GitHub CLI](https://cli.github.com/):
 
    ```bash
-   gh repo create kmer-counter-assignment --clone --private --template <your-org>/kmer-counter-assignment
+   gh repo create software-assignment --clone --private --template Basecamp-Research/software-assignment
    ```
 
 2. Write a solution to the challenge described below in a language of your choice, as long as it is reasonably common.
 
-3. Once you are finished, either:
+3. Once you are finished, **invite Alexandros Papadopoulos**
+   (**GitHub:** `@alexpBCR`) as a collaborator to your private repository.
 
-   * invite us as collaborators to your private repository, **or**
-   * compress your solution and send it by email to **<your submission email>**.
+   Alternatively, you may compress your solution and send it by email to
+   **[alex.papadopoulos@basecamp-research.com](mailto:alex.papadopoulos@basecamp-research.com)**.
 
 ---
 
@@ -25,14 +26,14 @@ DNA sequences are long strings built from just four letters: **A, C, G, T**.
 
 A **k-mer** is a substring of length *k* taken from a DNA sequence.
 
-For example, given `k = 4` and the sequence `ACGTAC`:
+For example, for `k = 4` and the sequence `ACGTAC`:
 
 ```
 ACGT, CGTA, GTAC
 ```
 
-K-mers are a fundamental concept in genomics and are commonly used in tasks such as genome assembly, sequence comparison, and large-scale indexing.
-For this exercise, you can treat them simply as sliding windows over strings.
+K-mers are fundamental in genomics and are widely used in tasks such as genome assembly, mutation detection, sequence comparison, and indexing very large datasets.
+For this exercise, you can treat them simply as sliding windows over a string.
 
 ---
 
@@ -57,13 +58,13 @@ ACGTACGTACGT
 TTTACGAC
 ```
 
-You should assume the following characteristics:
+You should expect the following characteristics:
 
 * Many sequences
 * Very long sequences (potentially millions of characters)
-* Large file sizes (hundreds of MB)
+* Large file sizes (up to ~1GB)
 * Sequence lines may be wrapped or unwrapped
-* The entire file may **not** fit comfortably in memory
+* You should **not** assume the entire file fits comfortably in memory
 
 ---
 
@@ -101,7 +102,7 @@ Required flags:
 * `--k` — k-mer length
 * `--output` — path to the CSV output file
 
-You may add optional flags if you think they improve usability.
+You may add optional flags if you believe they improve usability.
 
 ---
 
@@ -110,11 +111,11 @@ You may add optional flags if you think they improve usability.
 * Count all exact substring matches of length *k*
 * Combine counts across all sequences
 * Handle large input files efficiently
-* Support *k* in the range of **1 to 20**
+* Support *k* in the range **1 to 20**
 * Treat DNA as a simple string over **A / C / G / T**
 * Define and document your approach to:
 
-  * mixed case (`A` vs `a`)
+  * mixed case characters (`A` vs `a`)
   * ambiguous characters (e.g. `N`)
 
 ---
@@ -123,13 +124,15 @@ You may add optional flags if you think they improve usability.
 
 Your solution should be able to process inputs such as:
 
-* A **1GB FASTA file**
-* Hundreds of millions of k-mers
+* A **~1GB FASTA file**
+* **Hundreds of millions of k-mers**
 
 With:
 
 * Reasonable memory usage
 * Reasonable runtime on a typical laptop
+
+You are not expected to provide exact benchmarks, but your design should clearly justify why it scales to inputs of this size.
 
 ---
 
@@ -151,7 +154,7 @@ CGTA,1
 GTAC,1
 ```
 
-More example inputs may be found in the `examples/` directory.
+Additional example inputs and outputs can be found in the `examples/` directory.
 
 ---
 
@@ -172,8 +175,8 @@ Please submit:
 
 The solution will be evaluated on the following criteria:
 
-* **Correctness**: does the program produce the correct k-mer counts
-* **Clarity**: how easy it is to understand and reason about the code
-* **Algorithmic complexity**: how performance scales with input size
+* **Correctness**: does the program produce correct k-mer counts
+* **Clarity**: how easy it is for others to understand and work with the code
+* **Algorithmic complexity**: how performance scales with increasing input size
 * **Efficiency**: ability to handle very large FASTA files without excessive memory usage
 * **Engineering quality**: structure, documentation, and robustness of the solution
